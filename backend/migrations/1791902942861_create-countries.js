@@ -1,22 +1,3 @@
-/**
- * @type {import('node-pg-migrate').ColumnDefinitions | undefined}
- */
-export const shorthands = undefined;
-
-/**
- * @param pgm {import('node-pg-migrate').MigrationBuilder}
- * @param run {() => void | undefined}
- * @returns {Promise<void> | void}
- */
-export const up = (pgm) => {};
-
-/**
- * @param pgm {import('node-pg-migrate').MigrationBuilder}
- * @param run {() => void | undefined}
- * @returns {Promise<void> | void}
- */
-export const down = (pgm) => {};
-
 exports.up = (pgm) => {
     pgm.createTable("countries", {
         cca3: {
@@ -51,7 +32,7 @@ exports.up = (pgm) => {
             default: 0,
         },
         area: {
-            type: "numeric",
+            type: "jsonb",
         },
         languages: {
             type: "jsonb",
@@ -65,6 +46,34 @@ exports.up = (pgm) => {
         },
         flag_url: {
             type: "text",
+        },
+        units: {
+            type: "jsonb",
+            notNull: true,
+            default: pgm.func("'{}'::jsonb"),
+        },
+        timezones: {
+            type: "jsonb",
+            notNull: true,
+            default: pgm.func("'[]'::jsonb"),
+        },
+        number_format: {
+            type: "jsonb",
+            notNull: true,
+            default: pgm.func("'{}'::jsonb"),
+        },
+        memberships: {
+            type: "jsonb",
+            notNull: true,
+            default: pgm.func("'{}'::jsonb"),
+        },
+        driving_side: {
+            type: "text",
+        },
+        borders: {
+            type: "jsonb",
+            notNull: true,
+            default: pgm.func("'[]'::jsonb"),
         },
         created_at: {
             type: "timestamptz",

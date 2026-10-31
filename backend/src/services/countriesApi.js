@@ -13,6 +13,12 @@ const FIELDS = [
 "languages",
 "currencies",
 "flag",
+"units",
+"timezones",
+"number_format",
+"memberships",
+"cars",
+"borders",
 ].join(",");
 
 async function fetchWithTimeout(url, timeoutMs = 10000) {

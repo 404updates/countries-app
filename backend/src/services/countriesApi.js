@@ -131,13 +131,25 @@ async function fetchCountryByCode(code) {
 }
 
 async function fetchAllCountries() {
-    const url = new URL(BASE_URL);
-    url.searchParams.set("limit", "100");
-    url.searchParams.set("offset", "0");
-    url.searchParams.set("response_fields", FIELDS);
+    const countries = [];
+    let offset = 0;
 
-    const body = await fetchWithTimeout(url.toString());
-    const countries = getCountryObjects(body);
+    for (let page = 0; page < 10; page++) {
+        const url = new URL(BASE_URL);
+        url.searchParams.set("limit", "100");
+        url.searchParams.set("offset", String(offset));
+        url.searchParams.set("response_fields", FIELDS);
+
+        const body = await fetchWithTimeout(url.toString());
+        const objects = getCountryObjects(body);
+        countries.push(...objects);
+
+        if (objects.length < 100) {
+            break;
+        }
+
+        offset += 100;
+    }
 
     if (countries.length === 0) {
         throw new Error(

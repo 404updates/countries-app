@@ -1,5 +1,6 @@
+//api url
 const BASE_URL = "https://api.restcountries.com/countries/v5";
-
+//field for variables used to display information about a country
 const FIELDS = [
     "names.common",
 "names.official",
@@ -20,7 +21,8 @@ const FIELDS = [
 "cars",
 "borders",
 ].join(",");
-
+//function for checking initial connection, throws an error if either conditions don't meet
+//e.g. timeout, invalid JSON file, etc.
 async function fetchWithTimeout(url, timeoutMs = 10000) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);

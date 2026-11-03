@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-
+//connects with api, set as localhost
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000/api";
 
 const popSteps = [0, 100000, 500000, 1000000, 5000000, 10000000, 25000000, 50000000, 100000000, 200000000, 500000000, 2000000000];
@@ -27,7 +27,8 @@ function rangePoints(value, steps, min, max) {
 }
 
 
-
+//main app
+//sets up all variables to display data
 function App() {
   const [countries, setCountries] = useState([]);
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -52,7 +53,7 @@ function App() {
   const [timezone, setTimezone] = useState(0);
   const [units, setUnits] = useState("");
   const [member, setMember] = useState("");
-
+//asynchronous function to get information from backends database
   async function getCountries() {
     const res = await fetch(API_URL + "/countries");
     const data = await res.json();
@@ -77,7 +78,7 @@ function App() {
   useEffect(() => {
     getCountries();
   }, []);
-
+//refreshing countries list
   async function refresh() {
     setRefreshing(true);
     await fetch(API_URL + "/countries/sync", { method: "POST" });
@@ -100,6 +101,8 @@ function App() {
     setUnits("");
     setMember("");
   }
+  //information display for a specific country
+  //displays it to the user
   function getMatch(country) {
     let points = 0;
     let total = 0;

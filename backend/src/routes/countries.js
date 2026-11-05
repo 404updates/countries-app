@@ -48,7 +48,7 @@ function isValidArea(area) {
         isValidAreaValue(area.miles))
     );
 }
-
+//sync with API
 router.get("/", async (req, res, next) => {
     try {
         const countries = await getAllCountries();
